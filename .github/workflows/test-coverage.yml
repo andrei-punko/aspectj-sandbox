@@ -2,6 +2,9 @@ name: Test coverage
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,7 +26,6 @@ jobs:
       - name: Generate JaCoCo Badge
         uses: cicirello/jacoco-badge-generator@v2
         with:
-          generate-branches-badge: true
           jacoco-csv-file: coverage-report/target/site/jacoco-aggregate/jacoco.csv
 
       - name: Commit the badge (if it changed)
