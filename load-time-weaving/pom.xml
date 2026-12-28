@@ -19,7 +19,7 @@
         <version>3.2.3</version>
         <configuration>
           <argLine>
-            @{argLine} -javaagent:"${settings.localRepository}"/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar --add-opens java.base/java.lang=ALL-UNNAMED
+            @{argLine} -javaagent:"${settings.localRepository}"/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar -Dorg.aspectj.weaver.showWeaveInfo=true --add-opens java.base/java.lang=ALL-UNNAMED
           </argLine>
           <useSystemClassLoader>true</useSystemClassLoader>
           <reuseForks>false</reuseForks>
