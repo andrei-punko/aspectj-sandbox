@@ -22,13 +22,14 @@ public class CustomUserAspect {
     }
 
     @Around("execution(* by.andd3dfx.dto.User.setAge(..)) && args(value)")
-    public void aroundPrintHello(ProceedingJoinPoint point, Integer value) throws Throwable {
+    public Object aroundSetAge(ProceedingJoinPoint point, Integer value) throws Throwable {
         LogsCollector.append("AROUND setAge() method call - first part");
         LogsCollector.append("Parameter is " + value);
 
-        point.proceed();
+        Object result = point.proceed();
 
         LogsCollector.append("AROUND setAge() method call - second part");
+        return result;
     }
 
     @Pointcut("execution(* by.andd3dfx.dto.User.setName(String))")
