@@ -31,6 +31,7 @@
     <aspectj-maven-plugin.version>1.15.0</aspectj-maven-plugin.version>
 
     <jacoco.version>0.8.13</jacoco.version>
+    <build-helper-maven-plugin.version>3.6.1</build-helper-maven-plugin.version>
   </properties>
 
   <dependencies>

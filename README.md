@@ -41,6 +41,11 @@ the chosen weaving type.
   load time, configured in `META-INF/aop.xml`.
 - `coverage-report` — aggregates JaCoCo coverage across the weaving modules.
 
+Shared sources (`User`, `LogsCollector`, `CustomUserAspect`, and the
+scenario test) live in `shared/` and are added to the relevant modules via
+`build-helper-maven-plugin`, so each weaving type compiles and weaves them
+in its own way.
+
 ## Test coverage
 
 The `Test coverage` GitHub Actions workflow is triggered manually
