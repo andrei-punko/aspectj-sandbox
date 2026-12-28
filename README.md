@@ -10,7 +10,7 @@ Based on [this article](https://www.baeldung.com/aspectj)
 - JDK 21
 - Maven 3
 
-## Types of aspects covered
+## Weaving types covered
 
 - [Compile-time weaving](compile-time-weaving)
 - [Post-compile-time weaving](post-compile-time-weaving)
@@ -20,5 +20,30 @@ Based on [this article](https://www.baeldung.com/aspectj)
 ## How to build
 
 ```shell
-mvn clean install
+./mvnw clean verify
 ```
+
+On Windows use `mvnw.cmd`.
+
+Each weaving module (`compile-time-weaving`,
+`post-compile-time-weaving`, `load-time-weaving`) contains a test that
+runs the same `User` scenario and checks the log collected by
+`LogsCollector`, so the test proves that weaving actually happened for
+the chosen weaving type.
+
+- `compile-time-weaving` — the aspect is woven by `aspectj-maven-plugin`
+  while compiling the module itself.
+- `stub-sources-for-post-compile-weaving` — pre-compiled classes used as
+  a weaving target by `post-compile-time-weaving`.
+- `post-compile-time-weaving` — the aspect is woven into the classes from
+  `stub-sources-for-post-compile-weaving` at build time.
+- `load-time-weaving` — weaving is performed by `aspectjweaver` at class
+  load time, configured in `META-INF/aop.xml`.
+- `coverage-report` — aggregates JaCoCo coverage across the weaving modules.
+
+## Test coverage
+
+The `Test coverage` GitHub Actions workflow is triggered manually
+(`workflow_dispatch`). It builds the project, regenerates
+`.github/badges/jacoco.svg` from the aggregate JaCoCo report and uploads
+the report as an artifact.

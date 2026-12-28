@@ -24,7 +24,7 @@ public class CustomUserAspectTest {
         assertThat(LogsCollector.text()).isEqualTo(EXPECTED_LOG);
     }
 
-    private final String EXPECTED_LOG = "BEFORE setName() method call" +
+    private static final String EXPECTED_LOG = "BEFORE setName() method call" +
         "AROUND setAge() method call - first part" +
         "Parameter is 37" +
         "AROUND setAge() method call - second part" +
