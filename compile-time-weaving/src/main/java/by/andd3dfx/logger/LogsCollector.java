@@ -7,7 +7,7 @@ public class LogsCollector {
     private static final StringWriter writer = new StringWriter();
 
     public static void append(String s) {
-        writer.append(s);
+        writer.append(s).append(System.lineSeparator());
     }
 
     public static String text() {
