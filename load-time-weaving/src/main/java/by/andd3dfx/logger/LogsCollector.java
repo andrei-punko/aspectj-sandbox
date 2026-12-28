@@ -13,4 +13,8 @@ public class LogsCollector {
     public static String text() {
         return writer.toString();
     }
+
+    public static void clear() {
+        writer.getBuffer().setLength(0);
+    }
 }

@@ -2,11 +2,17 @@ package by.andd3dfx.aspect;
 
 import by.andd3dfx.dto.User;
 import by.andd3dfx.logger.LogsCollector;
+import org.junit.Before;
 import org.junit.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class CustomUserAspectTest {
+
+    @Before
+    public void setUp() {
+        LogsCollector.clear();
+    }
 
     @Test
     public void testAspects() {
