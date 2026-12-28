@@ -39,6 +39,10 @@
                 <version>${jacoco.version}</version>
                 <executions>
                     <execution>
+                        <id>generate-code-coverage-report</id>
+                        <phase>none</phase>
+                    </execution>
+                    <execution>
                         <id>report-aggregate</id>
                         <phase>package</phase>
                         <goals>

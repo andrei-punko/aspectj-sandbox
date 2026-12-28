@@ -22,8 +22,7 @@
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
     <java.version>21</java.version>
-    <maven.compiler.source>${java.version}</maven.compiler.source>
-    <maven.compiler.target>${java.version}</maven.compiler.target>
+    <maven.compiler.release>${java.version}</maven.compiler.release>
 
     <!-- AspectJ properties -->
     <aspect.lang.version>${java.version}</aspect.lang.version>
@@ -64,7 +63,7 @@
           </execution>
           <execution>
             <id>generate-code-coverage-report</id>
-            <phase>test</phase>
+            <phase>verify</phase>
             <goals>
               <goal>report</goal>
             </goals>
